@@ -1,0 +1,2608 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>Top Lords — Ruche Tactique [GBF] #47</title>
+  <style>
+    /* =========================================================================
+       100% SELF-CONTAINED STYLES (WORKS OFFLINE & IN MOBILE VIEWERS WITHOUT CDN)
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --tl-slate: #2C4B60;
+      --tl-slate-dark: #1E3545;
+      --tl-steel: #3B647F;
+      --tl-steel-border: #5582A0;
+      --tl-cream: #F6F3EE;
+      --tl-stone: #EAE5DC;
+      --tl-stone-hover: #DFD8CC;
+      --tl-stone-border: #C7D3DC;
+      --tl-ink: #1E2D3B;
+      --tl-muted: #526575;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--tl-slate);
+      color: var(--tl-ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    svg {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .icon-sm { width: 14px; height: 14px; }
+    .icon-md { width: 16px; height: 16px; }
+    .icon-lg { width: 22px; height: 22px; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .hidden { display: none !important; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* HEADER */
+    .app-header {
+      background-color: rgba(44, 75, 96, 0.97);
+      border-bottom: 1px solid var(--tl-steel-border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 10px 14px;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+    .header-inner {
+      max-width: 1850px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #E9AF42 0%, #4D96E6 50%, #9A56E3 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .app-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+    .hq-pill {
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 6px;
+      background: var(--tl-steel);
+      border: 1px solid var(--tl-steel-border);
+      color: #ffffff;
+    }
+    .app-subtitle {
+      font-size: 11px;
+      color: rgba(226, 232, 240, 0.85);
+      margin-top: 2px;
+    }
+
+    /* INFO POPOVER */
+    .info-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+    .btn-info {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #4D96E6;
+      color: #ffffff;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+    .btn-info:hover { background: #60A5FA; }
+    .info-popover {
+      position: absolute;
+      left: 0;
+      top: 30px;
+      width: 315px;
+      max-width: 88vw;
+      background: var(--tl-cream);
+      border: 2px solid var(--tl-stone-border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+      z-index: 60;
+      color: var(--tl-ink);
+      font-size: 12px;
+    }
+    .info-popover-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--tl-stone-border);
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .info-label { color: var(--tl-muted); font-weight: 600; }
+    .info-val { font-weight: 700; text-align: right; }
+    .info-note {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--tl-stone-border);
+      font-size: 11px;
+      color: var(--tl-muted);
+      line-height: 1.45;
+    }
+
+    /* MODE SWITCHER & HEADER BUTTONS */
+    .mode-switch {
+      display: flex;
+      align-items: center;
+      background: #1F3748;
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--tl-steel-border);
+      gap: 4px;
+    }
+    .mode-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #E2E8F0;
+      transition: all 0.15s;
+    }
+    .mode-btn.active {
+      background: #E9AF42;
+      color: #1E2D3B;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-steel {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: var(--tl-steel);
+      border: 1px solid var(--tl-steel-border);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn-steel:hover { background: #477796; }
+
+    .btn-export-png {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #7DD3FC 0%, #38BDF8 100%);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      color: #1E2D3B;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+    .btn-export-png:hover { filter: brightness(1.05); }
+
+    /* DROPDOWN */
+    .dropdown-wrap { position: relative; }
+    .dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: 36px;
+      width: 245px;
+      background: var(--tl-cream);
+      border: 1px solid var(--tl-stone-border);
+      border-radius: 12px;
+      padding: 6px 0;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+      z-index: 50;
+      font-size: 12px;
+      color: var(--tl-ink);
+    }
+    .dropdown-item {
+      width: 100%;
+      text-align: left;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--tl-ink);
+    }
+    .dropdown-item:hover { background: var(--tl-stone); }
+    .dropdown-sep {
+      border-top: 1px solid var(--tl-stone-border);
+      margin: 4px 0;
+    }
+
+    /* SECONDARY TOOLBAR (LEGEND & STATS) */
+    .sub-toolbar {
+      background: var(--tl-steel);
+      border-bottom: 1px solid var(--tl-steel-border);
+      padding: 8px 14px;
+      color: #ffffff;
+    }
+    .sub-toolbar-inner {
+      max-width: 1850px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: #243E50;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--tl-steel-border);
+    }
+    .legend-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+    .brush-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ffffff;
+      border: 1px solid transparent;
+      transition: transform 0.12s;
+    }
+    .brush-btn.selected {
+      outline: 2px solid #ffffff;
+      transform: scale(1.04);
+    }
+    .brush-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .b-marshal { background: linear-gradient(180deg, #E04848, #B82828); border-color: #8C1A1A; }
+    .b-gold    { background: linear-gradient(180deg, #E9AF42, #C98924); border-color: #9E6814; }
+    .b-purple  { background: linear-gradient(180deg, #9A56E3, #7936C2); border-color: #5A2299; }
+    .b-blue    { background: linear-gradient(180deg, #4D96E6, #3276C7); border-color: #20589E; }
+    .b-empty   { background: #E5DFD5; border-color: #C2B9AC; color: #1E2D3B; }
+
+    .stats-dims-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .stat-pill {
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #243E50;
+      border: 1px solid var(--tl-steel-border);
+      font-weight: 600;
+    }
+    .dims-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #243E50;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--tl-steel-border);
+    }
+    .dims-input {
+      width: 44px;
+      background: #1A2E3B;
+      border: 1px solid var(--tl-steel-border);
+      border-radius: 5px;
+      padding: 2px 4px;
+      text-align: center;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* MAIN WORKSPACE LAYOUT */
+    .main-workspace {
+      flex: 1;
+      max-width: 1850px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .main-workspace {
+        grid-template-columns: minmax(0, 1fr) 340px;
+      }
+    }
+
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    /* CREAM CARD PANEL */
+    .cream-card {
+      background-color: var(--tl-cream);
+      background-image: radial-gradient(rgba(44, 75, 96, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 2px solid var(--tl-stone-border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+    }
+
+    .card-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--tl-stone-border);
+    }
+    .zone-banner-badge {
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #E04848 0%, #B82828 100%);
+      border: 1px solid #8C1A1A;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* ZOOM CONTROLS BAR */
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--tl-stone);
+      border: 1px solid var(--tl-stone-border);
+      border-radius: 9px;
+      padding: 3px;
+    }
+    .zoom-btn {
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--tl-ink);
+      background: #ffffff;
+      border: 1px solid var(--tl-stone-border);
+    }
+    .zoom-btn:hover { background: var(--tl-stone-hover); }
+    .zoom-label {
+      padding: 0 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--tl-slate);
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .btn-stone {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--tl-stone);
+      border: 1px solid var(--tl-stone-border);
+      color: var(--tl-ink);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .btn-stone:hover { background: var(--tl-stone-hover); }
+
+    .hint-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      background: rgba(234, 229, 220, 0.9);
+      border: 1px solid var(--tl-stone-border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      margin-bottom: 12px;
+    }
+    .hint-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #3276C7;
+      flex-shrink: 0;
+    }
+
+    /* MATRIX VIEWPORT WITH PINCH-TO-ZOOM */
+    .matrix-viewport {
+      width: 100%;
+      overflow: auto;
+      border-radius: 12px;
+      touch-action: pan-x pan-y;
+      -webkit-overflow-scrolling: touch;
+    }
+    .matrix-zoom-sizer {
+      position: relative;
+      transform-origin: top left;
+    }
+    .matrix-zoom-content {
+      width: 840px;
+      transform-origin: top left;
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      user-select: none;
+    }
+
+    .capital-bar {
+      width: 36px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #2C4B60 0%, #3B647F 50%, #2C4B60 100%);
+      border: 2px solid var(--tl-slate-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0;
+    }
+    .vertical-banner-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .matrix-table-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .col-headers-row, .matrix-row {
+      display: grid;
+      gap: 6px;
+      align-items: stretch;
+    }
+    .header-cell {
+      padding: 6px 4px;
+      border-radius: 8px;
+      background: var(--tl-stone);
+      border: 1px solid var(--tl-stone-border);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--tl-ink);
+    }
+    .row-label-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: var(--tl-stone);
+      border: 1px solid var(--tl-stone-border);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--tl-ink);
+    }
+
+    /* MATRIX TILES */
+    .grid-tile {
+      position: relative;
+      height: 76px;
+      border-radius: 11px;
+      border: 2px solid transparent;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.12s;
+    }
+    .grid-tile:hover { transform: translateY(-1px); }
+
+    .cell-gold {
+      background: linear-gradient(155deg, #E9AF42 0%, #C98924 100%);
+      border-color: #9E6814;
+      box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.55), 0 1px 3px rgba(30, 45, 59, 0.15);
+    }
+    .cell-purple {
+      background: linear-gradient(155deg, #9A56E3 0%, #7936C2 100%);
+      border-color: #5A2299;
+      box-shadow: inset 0 1px 0 rgba(243, 232, 255, 0.45), 0 1px 3px rgba(30, 45, 59, 0.15);
+    }
+    .cell-blue {
+      background: linear-gradient(155deg, #4D96E6 0%, #3276C7 100%);
+      border-color: #20589E;
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.5), 0 1px 3px rgba(30, 45, 59, 0.15);
+    }
+    .cell-marshal {
+      background: linear-gradient(155deg, #E04848 0%, #B82828 100%);
+      border-color: #8C1A1A;
+      box-shadow: 0 0 12px rgba(224, 72, 72, 0.4), inset 0 1px 0 rgba(254, 202, 202, 0.55);
+    }
+    .cell-empty {
+      background: #E5DFD5;
+      border-color: #C2B9AC;
+      border-style: dashed;
+    }
+
+    .tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .tile-coord {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.96);
+      text-shadow: 0 1px 2px rgba(15, 23, 42, 0.55);
+    }
+    .tile-badge {
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 9.5px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.94);
+    }
+    .badge-marshal { color: #8C1A1A; }
+    .badge-gold    { color: #784D0B; }
+    .badge-purple  { color: #5A2299; }
+    .badge-blue    { color: #164075; }
+
+    .tile-name {
+      margin: auto 0;
+      text-align: center;
+      font-weight: 800;
+      font-size: 12.5px;
+      line-height: 1.15;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(15, 23, 42, 0.6);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 0 2px;
+    }
+    .tile-remove-btn {
+      position: absolute;
+      bottom: 3px;
+      right: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.5);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .grid-tile:hover .tile-remove-btn { display: flex; }
+    .tile-remove-btn:hover { background: #B82828; }
+    .drag-over { outline: 2.5px dashed #2C4B60 !important; outline-offset: -2px; }
+
+    /* LINEAR TABLE SECTION */
+    .table-card {
+      background: var(--tl-cream);
+      border: 2px solid var(--tl-stone-border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+    .table-toggle-btn {
+      width: 100%;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--tl-stone);
+      text-align: left;
+    }
+    .table-toggle-btn:hover { background: var(--tl-stone-hover); }
+    .table-body-wrap {
+      padding: 14px;
+      border-top: 1px solid var(--tl-stone-border);
+    }
+    .table-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .table-scroll {
+      max-height: 360px;
+      overflow: auto;
+      border: 1px solid var(--tl-stone-border);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+    table.pos-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+    table.pos-table th {
+      background: var(--tl-stone);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--tl-stone-border);
+      position: sticky;
+      top: 0;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+    table.pos-table td {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--tl-stone);
+    }
+
+    /* RIGHT SIDEBAR ROSTER */
+    .roster-sidebar {
+      background: var(--tl-cream);
+      border: 2px solid var(--tl-stone-border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      max-height: 82vh;
+    }
+    @media (min-width: 1024px) {
+      .roster-sidebar {
+        position: sticky;
+        top: 76px;
+        max-height: calc(100vh - 96px);
+      }
+    }
+    .roster-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .btn-add-member {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #4D96E6 0%, #3276C7 100%);
+      border: 1px solid #20589E;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .input-field {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--tl-stone-border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12px;
+      color: var(--tl-ink);
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: var(--tl-steel);
+    }
+    .rank-tabs {
+      display: flex;
+      gap: 4px;
+      margin: 8px 0;
+      overflow-x: auto;
+    }
+    .rank-tab {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--tl-stone);
+      color: var(--tl-ink);
+    }
+    .rank-tab.active {
+      background: var(--tl-slate);
+      color: #ffffff;
+    }
+    .status-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--tl-stone);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--tl-stone-border);
+      margin-bottom: 10px;
+    }
+    .status-tab {
+      padding: 4px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--tl-muted);
+    }
+    .status-tab.active {
+      background: #ffffff;
+      color: var(--tl-ink);
+      font-weight: 800;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+    .roster-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 2px;
+    }
+    .roster-item {
+      background: #ffffff;
+      border: 1px solid var(--tl-stone-border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: grab;
+    }
+    .roster-item:hover { background: #FBF9F5; }
+    .rank-pill {
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .r-R5 { background: #E9AF42; color: #1E2D3B; }
+    .r-R4 { background: #9A56E3; }
+    .r-R3 { background: #3276C7; }
+    .r-R2 { background: #475569; }
+    .r-R1 { background: #94A3B8; }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(22, 39, 51, 0.78);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-box {
+      background: var(--tl-cream);
+      border: 2px solid var(--tl-stone-border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    }
+    .modal-head {
+      padding: 12px 16px;
+      background: var(--tl-slate);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--tl-steel-border);
+    }
+    .modal-body {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    /* PNG PREVIEW IMAGE */
+    .png-preview-frame {
+      background: #E5DFD5;
+      border: 1px solid var(--tl-stone-border);
+      border-radius: 12px;
+      padding: 8px;
+      max-height: 55vh;
+      overflow: auto;
+      text-align: center;
+    }
+    .png-preview-frame img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    /* TOAST */
+    .toast-container {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-msg {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--tl-slate);
+      color: #ffffff;
+      border-left: 4px solid #7DD3FC;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP COMMAND BAR -->
+  <header class="app-header">
+    <div class="header-inner">
+      
+      <!-- Brand / Title -->
+      <div class="brand-group">
+        <div class="brand-badge">
+          <svg class="icon-lg" style="color:#fff" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+          </svg>
+        </div>
+        <div>
+          <div class="title-row">
+            <h1 class="app-title">Top Lords — Ruche Tactique [GBF] #47</h1>
+            
+            <!-- INFO ICON ("i") -->
+            <div class="info-wrapper" id="infoPopoverWrapper">
+              <button type="button" id="btnInfoCredits" onclick="toggleInfoPopover(event)" aria-label="Informations" title="Crédits, version et informations" class="btn-info">i</button>
+              <div id="infoPopover" class="info-popover hidden">
+                <div class="info-popover-head">
+                  <span>À propos de l'application</span>
+                  <button type="button" onclick="closeInfoPopover()" style="font-weight:800;color:#526575;">✕</button>
+                </div>
+                <div class="info-row"><span class="info-label">Créateur :</span><span class="info-val" style="color:#20589E;">VinceMas — Alliance [GBF] #47</span></div>
+                <div class="info-row"><span class="info-label">Application :</span><span class="info-val">Gestionnaire Tactique de Ruche</span></div>
+                <div class="info-row"><span class="info-label">Version :</span><span class="info-val mono">v2.5 (Autonome Mobile & PC)</span></div>
+                <div class="info-row"><span class="info-label">Date :</span><span class="info-val mono">12/12/2026</span></div>
+                <div class="info-row"><span class="info-label">Effectif :</span><span class="info-val">91 membres [GBF] #47</span></div>
+                <div class="info-note">
+                  <strong>Note sur iPhone (Fichiers / Notes) :</strong> Apple bloque par sécurité le JavaScript dans l'aperçu rapide des fichiers <code>.html</code> locaux (sans proposer « Ouvrir dans Safari »). Pour l'ouvrir dans Safari sur iPhone, hébergez le fichier gratuitement (ex: <strong>tiiny.host</strong> ou <strong>Netlify Drop</strong>) et ajoutez le lien à votre écran d'accueil.
+                </div>
+              </div>
+            </div>
+
+            <span class="hq-pill">Quartier Général • Est de la capitale</span>
+          </div>
+          <p class="app-subtitle">Disposition tactique interactive, zoom tactile et export PNG Portrait mobile</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="mode-switch">
+        <button type="button" id="btnModeAssign" onclick="setMode('assign')" class="mode-btn active">
+          <svg class="icon-md" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+          Mode Affectation
+        </button>
+        <button type="button" id="btnModePaint" onclick="setMode('paint')" class="mode-btn">
+          <svg class="icon-md" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/></svg>
+          Mode Pinceau
+        </button>
+      </div>
+
+      <!-- Primary Actions -->
+      <div class="header-actions">
+        <button type="button" onclick="autoFillMatrix()" title="Compléter automatiquement les cases libres par puissance décroissante" class="btn-steel">
+          <svg class="icon-md" style="color:#E9AF42" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+          Auto-remplir
+        </button>
+
+        <button type="button" onclick="exportPNG()" class="btn-export-png">
+          <svg class="icon-md" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+          Exporter PNG (Portrait)
+        </button>
+
+        <div class="dropdown-wrap">
+          <button type="button" onclick="toggleDataMenu()" class="btn-steel">
+            <span>Actions & Fichiers</span>
+            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </button>
+          <div id="dataDropdown" class="dropdown-menu hidden">
+            <button type="button" onclick="exportJSON(); toggleDataMenu()" class="dropdown-item">
+              <span style="color:#3276C7;">↓</span> Exporter sauvegarde (.JSON)
+            </button>
+            <button type="button" onclick="triggerImportJSON(); toggleDataMenu()" class="dropdown-item">
+              <span style="color:#2C4B60;">↑</span> Importer sauvegarde (.JSON)
+            </button>
+            <button type="button" onclick="exportCSV(); toggleDataMenu()" class="dropdown-item">
+              <span style="color:#9E6814;">📊</span> Exporter table positions (.CSV)
+            </button>
+            <div class="dropdown-sep"></div>
+            <button type="button" onclick="openBulkImportModal(); toggleDataMenu()" class="dropdown-item">
+              <span style="color:#7936C2;">📋</span> Import rapide Roster (Coller)
+            </button>
+            <div class="dropdown-sep"></div>
+            <button type="button" onclick="restoreExcelAssignmentsOnly(); toggleDataMenu()" class="dropdown-item" style="color:#20589E;">
+              <span>↺</span> Restaurer affectations initiales
+            </button>
+            <button type="button" onclick="clearAssignmentsOnly(); toggleDataMenu()" class="dropdown-item" style="color:#9E6814;">
+              <span>🧹</span> Vider les affectations
+            </button>
+            <button type="button" onclick="confirmFactoryReset(); toggleDataMenu()" class="dropdown-item" style="color:#B82828;">
+              <span>⚠</span> Réinitialiser configuration initiale
+            </button>
+          </div>
+        </div>
+        <input type="file" id="jsonFileInput" accept=".json" class="hidden" onchange="handleImportJSON(event)" />
+      </div>
+    </div>
+  </header>
+
+  <!-- SECONDARY TOOLBAR: EXPLICIT LEGEND / BRUSH PALETTE & STATS -->
+  <div class="sub-toolbar">
+    <div class="sub-toolbar-inner">
+      
+      <div id="paintToolbar" class="legend-bar">
+        <span class="legend-title" id="paletteLabel">Légende :</span>
+        
+        <button type="button" onclick="selectBrush('marshal')" data-brush="marshal" class="brush-btn b-marshal">
+          <span class="brush-dot" style="background:#fff;"></span> Maréchal : Quartier Général
+        </button>
+        
+        <button type="button" onclick="selectBrush('gold')" data-brush="gold" class="brush-btn b-gold">
+          <span class="brush-dot" style="background:#FFF3C4;"></span> UR : Les ombres dévoreuses
+        </button>
+
+        <button type="button" onclick="selectBrush('purple')" data-brush="purple" class="brush-btn b-purple">
+          <span class="brush-dot" style="background:#F3E8FF;"></span> SSR : La légion obscure
+        </button>
+
+        <button type="button" onclick="selectBrush('blue')" data-brush="blue" class="brush-btn b-blue">
+          <span class="brush-dot" style="background:#E0F2FE;"></span> SR : Les ombres naissantes
+        </button>
+
+        <button type="button" onclick="selectBrush('empty')" data-brush="empty" class="brush-btn b-empty">
+          <span class="brush-dot" style="border:1px dashed #7D8790;"></span> Hors zone
+        </button>
+      </div>
+
+      <div class="stats-dims-group">
+        <div id="statsBar" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+
+        <div class="dims-box">
+          <label for="inputRows">Lignes:</label>
+          <input id="inputRows" type="number" min="5" max="25" value="15" onchange="resizeMatrix()" class="dims-input mono">
+          <label for="inputCols" style="margin-left:4px;">Cols:</label>
+          <input id="inputCols" type="number" min="3" max="15" value="7" onchange="resizeMatrix()" class="dims-input mono">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="main-workspace">
+    
+    <!-- LEFT COLUMN: MATRIX & LINEAR TABLE -->
+    <div class="left-column">
+      
+      <!-- MATRIX CARD -->
+      <section class="cream-card">
+        <div class="card-top-bar">
+          <span class="zone-banner-badge">Quartier Général [GBF] #47 — Zone : Est de la capitale</span>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+            <!-- ZOOM CONTROLS -->
+            <div class="zoom-controls" title="Zoomer / dézoomer la matrice (ou pincer avec deux doigts)">
+              <button type="button" onclick="adjustMatrixZoom(-0.12)" class="zoom-btn" aria-label="Dézoomer">−</button>
+              <span id="btnZoomLevel" class="zoom-label mono">100%</span>
+              <button type="button" onclick="adjustMatrixZoom(0.12)" class="zoom-btn" aria-label="Zoomer">+</button>
+              <button type="button" onclick="fitMatrixToScreen()" class="zoom-btn">Ajuster</button>
+            </div>
+
+            <button type="button" onclick="restoreExcelAssignmentsOnly()" class="btn-stone">Restaurer</button>
+            <button type="button" onclick="clearAssignmentsOnly()" class="btn-stone" style="color:#9E6814;">Vider</button>
+          </div>
+        </div>
+
+        <div class="hint-box" id="modeHintText">
+          <span class="hint-dot"></span>
+          <span><strong>Mode Affectation :</strong> Pincez à deux doigts pour zoomer, glissez un joueur ou appuyez sur une case pour affecter un membre.</span>
+        </div>
+
+        <!-- PINCH-TO-ZOOM VIEWPORT -->
+        <div id="matrixViewport" class="matrix-viewport">
+          <div id="matrixZoomSizer" class="matrix-zoom-sizer">
+            <div id="matrixZoomContent" class="matrix-zoom-content">
+              
+              <!-- LEFT CAPITAL BORDER -->
+              <div class="capital-bar">
+                <span class="vertical-banner-text">Zone de la capitale</span>
+              </div>
+
+              <!-- MATRIX TABLE -->
+              <div class="matrix-table-wrap">
+                <div id="colHeaders" class="col-headers-row mono"></div>
+                <div id="matrixGrid" style="display:flex;flex-direction:column;gap:6px;"></div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLLAPSIBLE LINEAR POSITION TABLE -->
+      <section class="table-card">
+        <button type="button" onclick="togglePositionTable()" class="table-toggle-btn">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:14px;font-weight:800;" id="positionTableTitle">Table des positions (105 entrées)</span>
+            <span style="font-size:12px;color:#526575;">— Vue linéaire synchronisée</span>
+          </div>
+          <span id="positionTableChevron" style="font-size:12px;font-weight:700;color:#2C4B60;">Afficher ▼</span>
+        </button>
+
+        <div id="positionTableBody" class="table-body-wrap hidden">
+          <div class="table-filters">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <input id="posTableSearch" type="text" placeholder="Filtrer coordonnée, nom, niveau..." oninput="renderPositionTable()" class="input-field" style="width:220px;">
+              <select id="posTableColorFilter" onchange="renderPositionTable()" class="input-field" style="width:auto;">
+                <option value="ALL">Toutes les zones</option>
+                <option value="marshal">Maréchal : Quartier Général</option>
+                <option value="gold">UR : Les ombres dévoreuses</option>
+                <option value="purple">SSR : La légion obscure</option>
+                <option value="blue">SR : Les ombres naissantes</option>
+                <option value="empty">Hors zone</option>
+              </select>
+              <label style="display:flex;align-items:center;gap:5px;font-weight:600;cursor:pointer;">
+                <input id="posTableOccupiedOnly" type="checkbox" onchange="renderPositionTable()">
+                <span>Uniquement cases occupées</span>
+              </label>
+            </div>
+            <button type="button" onclick="exportCSV()" class="btn-steel" style="background:var(--tl-slate);">Exporter (.CSV)</button>
+          </div>
+
+          <div class="table-scroll">
+            <table class="pos-table">
+              <thead>
+                <tr>
+                  <th>Ligne</th>
+                  <th>Col</th>
+                  <th>Position</th>
+                  <th>Niveau</th>
+                  <th>Légende</th>
+                  <th>Nom</th>
+                  <th>Rang</th>
+                  <th style="text-align:right;">Puissance</th>
+                </tr>
+              </thead>
+              <tbody id="positionTableRows" class="mono"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- RIGHT SIDEBAR: ROSTER MANAGEMENT -->
+    <aside class="roster-sidebar">
+      <div class="roster-head">
+        <div>
+          <h2 style="font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px;">
+            <span>Membres [GBF]</span>
+            <span id="rosterCountBadge" class="mono" style="padding:2px 8px;font-size:11px;border-radius:999px;background:var(--tl-slate);color:#fff;">91</span>
+          </h2>
+          <p style="font-size:11px;color:#526575;font-weight:600;margin-top:2px;" id="unassignedCountText">40 placé(s) • 51 non placé(s)</p>
+        </div>
+        <button type="button" onclick="openMemberModal()" class="btn-add-member">+ Ajouter</button>
+      </div>
+
+      <input id="rosterSearch" type="text" placeholder="Rechercher un pseudo..." oninput="renderRoster()" class="input-field">
+
+      <div class="rank-tabs">
+        <button type="button" onclick="setRankFilter('ALL')" data-rank="ALL" class="rank-tab active">Tous</button>
+        <button type="button" onclick="setRankFilter('R5')" data-rank="R5" class="rank-tab">R5</button>
+        <button type="button" onclick="setRankFilter('R4')" data-rank="R4" class="rank-tab">R4</button>
+        <button type="button" onclick="setRankFilter('R3')" data-rank="R3" class="rank-tab">R3</button>
+        <button type="button" onclick="setRankFilter('R2')" data-rank="R2" class="rank-tab">R2</button>
+        <button type="button" onclick="setRankFilter('R1')" data-rank="R1" class="rank-tab">R1</button>
+      </div>
+
+      <div class="status-tabs">
+        <button type="button" onclick="setStatusFilter('ALL')" data-status="ALL" class="status-tab active">Tous</button>
+        <button type="button" onclick="setStatusFilter('UNPLACED')" data-status="UNPLACED" class="status-tab">Non placés</button>
+        <button type="button" onclick="setStatusFilter('PLACED')" data-status="PLACED" class="status-tab">Placés</button>
+      </div>
+
+      <div id="rosterList" class="roster-list"></div>
+    </aside>
+
+  </main>
+
+  <!-- PNG PREVIEW & MOBILE SHARE MODAL -->
+  <div id="pngPreviewModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-head">
+        <div>
+          <h3 style="font-size:14px;font-weight:800;">Aperçu PNG Portrait — [GBF] #47</h3>
+          <p style="font-size:11px;color:#E2E8F0;">Prêt pour Discord ou enregistrement dans Photos</p>
+        </div>
+        <button type="button" onclick="closePngModal()" style="color:#fff;font-size:18px;font-weight:800;padding:4px 8px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="png-preview-frame">
+          <img id="pngPreviewImg" alt="Carte tactique de la ruche GBF #47" />
+        </div>
+        <p style="font-size:11.5px;color:#526575;text-align:center;line-height:1.4;">
+          <strong>Sur mobile :</strong> Appuyez sur <em>Partager / Enregistrer</em> ci-dessous, ou maintenez l'appui sur l'image → <strong>Enregistrer dans Photos</strong> / <strong>Copier</strong>.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+          <button type="button" onclick="shareGeneratedPng()" class="btn-export-png" style="flex:1;justify-content:center;padding:10px 14px;font-size:13px;">
+            Partager / Enregistrer dans Photos
+          </button>
+          <a id="btnDirectDownloadPng" download="TopLords_Ruche_GBF47_Portrait.png" class="btn-steel" style="background:var(--tl-slate);text-decoration:none;padding:10px 14px;font-size:12px;">
+            Télécharger (.PNG)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK CELL ASSIGNMENT MODAL -->
+  <div id="cellAssignModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 style="font-size:14px;font-weight:800;" id="modalCellTitle">Case L08-C5</h3>
+          <p style="font-size:11px;color:#E2E8F0;" id="modalCellSubtitle">Zone : Maréchal : Quartier Général</p>
+        </div>
+        <button type="button" onclick="closeCellAssignModal()" style="color:#fff;font-size:18px;font-weight:800;padding:4px 8px;">✕</button>
+      </div>
+
+      <div style="padding:10px 14px;border-bottom:1px solid var(--tl-stone-border);background:var(--tl-stone);display:flex;flex-direction:column;gap:8px;">
+        <input id="modalPlayerSearch" type="text" placeholder="Rechercher un pseudo ou rang (ex: Concepthieu, R4)..." oninput="renderModalPlayerList()" class="input-field">
+        
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <button type="button" onclick="unassignCurrentModalCell()" id="btnUnassignCell" style="padding:5px 10px;border-radius:8px;background:#FEE2E2;color:#B82828;border:1px solid #FCA5A5;font-size:11.5px;font-weight:700;">
+            Retirer le joueur
+          </button>
+          <div style="display:flex;align-items:center;gap:6px;margin-left:auto;">
+            <span style="font-size:11px;font-weight:700;color:#526575;">Zone :</span>
+            <select id="modalCellColorSelect" onchange="changeModalCellColor()" class="input-field" style="width:auto;padding:4px 8px;">
+              <option value="marshal">🔴 Maréchal : Quartier Général</option>
+              <option value="gold">🟡 UR : Les ombres dévoreuses</option>
+              <option value="purple">🟣 SSR : La légion obscure</option>
+              <option value="blue">🔵 SR : Les ombres naissantes</option>
+              <option value="empty">⬜ Hors zone</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="modalPlayerList" class="modal-body" style="max-height:340px;"></div>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT MEMBER MODAL -->
+  <div id="memberModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:380px;">
+      <div class="modal-head">
+        <h3 style="font-size:14px;font-weight:800;" id="memberModalTitle">Ajouter un membre</h3>
+        <button type="button" onclick="closeMemberModal()" style="color:#fff;font-size:16px;font-weight:800;">✕</button>
+      </div>
+      <form onsubmit="saveMemberForm(event)" class="modal-body">
+        <input type="hidden" id="editMemberId" />
+        <div>
+          <label style="display:block;font-weight:700;margin-bottom:4px;">Pseudo du joueur *</label>
+          <input id="memberNameInput" type="text" required placeholder="Ex: Concepthieu" class="input-field" />
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+          <div>
+            <label style="display:block;font-weight:700;margin-bottom:4px;">Rang</label>
+            <select id="memberRankInput" class="input-field">
+              <option value="R5">R5</option>
+              <option value="R4">R4</option>
+              <option value="R3" selected>R3</option>
+              <option value="R2">R2</option>
+              <option value="R1">R1</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-weight:700;margin-bottom:4px;">Puissance (M)</label>
+            <input id="memberPowerInput" type="number" step="0.1" min="0" required placeholder="50.5" class="input-field" />
+          </div>
+          <div>
+            <label style="display:block;font-weight:700;margin-bottom:4px;">Niveau</label>
+            <input id="memberLevelInput" type="number" min="1" max="50" value="22" required class="input-field" />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button type="button" onclick="closeMemberModal()" class="btn-stone">Annuler</button>
+          <button type="submit" class="btn-add-member">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BULK ROSTER IMPORT MODAL -->
+  <div id="bulkImportModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-head">
+        <h3 style="font-size:14px;font-weight:800;">Import Rapide / Mise à jour du Roster</h3>
+        <button type="button" onclick="closeBulkImportModal()" style="color:#fff;font-size:16px;font-weight:800;">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>Collez une liste (une ligne par joueur : <code style="color:#9E6814;font-weight:700;">Rang;Pseudo;Niveau;Puissance</code> ou <code style="color:#9E6814;font-weight:700;">Pseudo;Puissance;Rang;Niveau</code>).</p>
+        <textarea id="bulkImportTextarea" rows="6" placeholder="R4;Concepthieu;30;165.2&#10;R3;JE64;25;106.0" class="input-field mono"></textarea>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" onclick="closeBulkImportModal()" class="btn-stone">Annuler</button>
+          <button type="button" onclick="processBulkImport()" class="btn-add-member">Importer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CONFIRMATION MODAL -->
+  <div id="confirmDialog" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:380px;">
+      <div class="modal-head">
+        <h3 style="font-size:14px;font-weight:800;" id="confirmTitle">Confirmation</h3>
+      </div>
+      <div class="modal-body">
+        <p style="line-height:1.45;" id="confirmMessage">Êtes-vous sûr ?</p>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button type="button" onclick="closeConfirmDialog()" class="btn-stone">Annuler</button>
+          <button type="button" id="confirmActionBtn" style="padding:6px 14px;border-radius:8px;background:#B82828;color:#fff;font-weight:700;">Confirmer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    // =========================================================================
+    // 1. EXACT 91 MEMBERS DATABASE
+    // =========================================================================
+    const INITIAL_MEMBERS = [
+      { id: 'm01', name: 'Concepthieu', rank: 'R4', level: 30, power: 161.6 },
+      { id: 'm02', name: 'JE64', rank: 'R3', level: 25, power: 104.7 },
+      { id: 'm03', name: 'Terrail', rank: 'R4', level: 25, power: 95.9 },
+      { id: 'm04', name: 'Shelby511', rank: 'R3', level: 25, power: 95.5 },
+      { id: 'm05', name: 'SePhiRoTh', rank: 'R3', level: 26, power: 86.5 },
+      { id: 'm06', name: 'Fragouman', rank: 'R3', level: 24, power: 82.1 },
+      { id: 'm07', name: 'Bambam1980', rank: 'R3', level: 25, power: 75.6 },
+      { id: 'm08', name: 'Ouka', rank: 'R3', level: 27, power: 74.9 },
+      { id: 'm09', name: 'Yoms', rank: 'R3', level: 24, power: 69.4 },
+      { id: 'm10', name: 'Barbokidz', rank: 'R4', level: 25, power: 69.1 },
+      { id: 'm11', name: 'magy89', rank: 'R3', level: 20, power: 68.6 },
+      { id: 'm12', name: 'Bilelinho', rank: 'R3', level: 24, power: 68.4 },
+      { id: 'm13', name: 'Kuzunoha', rank: 'R3', level: 24, power: 65.4 },
+      { id: 'm14', name: 'Jim le guerrier', rank: 'R3', level: 20, power: 62.8 },
+      { id: 'm15', name: 'Sir Bottega', rank: 'R3', level: 25, power: 61.5 },
+      { id: 'm16', name: 'Casimir 78', rank: 'R3', level: 25, power: 61.2 },
+      { id: 'm17', name: 'Majestic57', rank: 'R3', level: 24, power: 60.7 },
+      { id: 'm18', name: 'Jwerkinho', rank: 'R3', level: 24, power: 59.9 },
+      { id: 'm19', name: 'zardoz73', rank: 'R3', level: 20, power: 59.8 },
+      { id: 'm20', name: 'hinhin', rank: 'R3', level: 22, power: 59.6 },
+      { id: 'm21', name: 'Samuelnails', rank: 'R3', level: 24, power: 59.6 },
+      { id: 'm22', name: 'VinceMas', rank: 'R3', level: 21, power: 58.8 },
+      { id: 'm23', name: 'CrazyDingo', rank: 'R3', level: 24, power: 58.6 },
+      { id: 'm24', name: 'OrlanduMike', rank: 'R4', level: 26, power: 58.5 },
+      { id: 'm25', name: 'DM76', rank: 'R3', level: 23, power: 58.4 },
+      { id: 'm26', name: 'Makinaone', rank: 'R3', level: 26, power: 58.0 },
+      { id: 'm27', name: 'Xxxxyyyzzz', rank: 'R3', level: 24, power: 57.1 },
+      { id: 'm28', name: 'Maksimus87', rank: 'R3', level: 23, power: 56.9 },
+      { id: 'm29', name: 'Joris67', rank: 'R4', level: 23, power: 56.2 },
+      { id: 'm30', name: 'roni56', rank: 'R4', level: 25, power: 55.4 },
+      { id: 'm31', name: 'Achilles01', rank: 'R4', level: 25, power: 54.9 },
+      { id: 'm32', name: 'RHino', rank: 'R3', level: 23, power: 53.9 },
+      { id: 'm33', name: 'Mister Fluor', rank: 'R3', level: 23, power: 53.2 },
+      { id: 'm34', name: 'Lys64', rank: 'R3', level: 24, power: 52.7 },
+      { id: 'm35', name: 'Babylone66', rank: 'R3', level: 25, power: 51.9 },
+      { id: 'm36', name: 'Cyann', rank: 'R3', level: 21, power: 51.7 },
+      { id: 'm37', name: 'Raza jutt', rank: 'R3', level: 22, power: 51.7 },
+      { id: 'm38', name: 'NIKOLA', rank: 'R3', level: 23, power: 50.9 },
+      { id: 'm39', name: 'Gustl72', rank: 'R3', level: 23, power: 50.7 },
+      { id: 'm40', name: 'Hadès67', rank: 'R5', level: 25, power: 49.2 },
+      { id: 'm41', name: 'Picot33', rank: 'R3', level: 23, power: 49.0 },
+      { id: 'm42', name: 'Albedo 67', rank: 'R2', level: 22, power: 47.9 },
+      { id: 'm43', name: 'illuvaterna', rank: 'R4', level: 23, power: 46.4 },
+      { id: 'm44', name: 'mri9a', rank: 'R2', level: 24, power: 43.4 },
+      { id: 'm45', name: 'Le croquant', rank: 'R3', level: 20, power: 42.9 },
+      { id: 'm46', name: 'Lady Léa', rank: 'R3', level: 22, power: 42.8 },
+      { id: 'm47', name: 'Bellingham5', rank: 'R3', level: 21, power: 40.8 },
+      { id: 'm48', name: 'Kilimanjaro', rank: 'R3', level: 21, power: 40.8 },
+      { id: 'm49', name: 'Kamyk', rank: 'R1', level: 23, power: 40.8 },
+      { id: 'm50', name: 'xiaomai', rank: 'R3', level: 20, power: 40.6 },
+      { id: 'm51', name: 'Vertaco', rank: 'R2', level: 24, power: 40.1 },
+      { id: 'm52', name: 'djim', rank: 'R3', level: 21, power: 39.8 },
+      { id: 'm53', name: 'Chuvash', rank: 'R1', level: 20, power: 39.7 },
+      { id: 'm54', name: 'Kocho shinobu', rank: 'R4', level: 26, power: 39.0 },
+      { id: 'm55', name: 'luwoi', rank: 'R3', level: 25, power: 38.9 },
+      { id: 'm56', name: 'MooDuck', rank: 'R3', level: 26, power: 38.8 },
+      { id: 'm57', name: 'Revulya', rank: 'R3', level: 23, power: 38.6 },
+      { id: 'm58', name: 'petit aiglon', rank: 'R3', level: 23, power: 38.5 },
+      { id: 'm59', name: 'MiiBomboclaat', rank: 'R2', level: 20, power: 38.0 },
+      { id: 'm60', name: 'kil56', rank: 'R2', level: 23, power: 37.6 },
+      { id: 'm61', name: 'Tobeni', rank: 'R3', level: 23, power: 36.8 },
+      { id: 'm62', name: 'EAGLEKİNGDOM', rank: 'R2', level: 20, power: 36.6 },
+      { id: 'm63', name: 'Mati21', rank: 'R1', level: 23, power: 36.3 },
+      { id: 'm64', name: 'BerilacFoxburr', rank: 'R1', level: 22, power: 34.4 },
+      { id: 'm65', name: 'bolderiz', rank: 'R3', level: 24, power: 32.9 },
+      { id: 'm66', name: 'AneSov', rank: 'R2', level: 24, power: 31.3 },
+      { id: 'm67', name: 'StockedUpB', rank: 'R3', level: 24, power: 31.1 },
+      { id: 'm68', name: 'kakakomba', rank: 'R1', level: 24, power: 30.8 },
+      { id: 'm69', name: 'Isenhart31', rank: 'R3', level: 22, power: 29.8 },
+      { id: 'm70', name: 'GodefroidDeBouillon', rank: 'R1', level: 24, power: 29.8 },
+      { id: 'm71', name: 'baron1932', rank: 'R4', level: 22, power: 29.5 },
+      { id: 'm72', name: 'Biskote', rank: 'R1', level: 21, power: 29.2 },
+      { id: 'm73', name: 'Totorus', rank: 'R1', level: 21, power: 29.2 },
+      { id: 'm74', name: 'Roi Baudouin IV', rank: 'R1', level: 20, power: 28.1 },
+      { id: 'm75', name: 'Sir Emjay', rank: 'R1', level: 21, power: 28.0 },
+      { id: 'm76', name: 'Ba Sing Sa', rank: 'R3', level: 22, power: 27.4 },
+      { id: 'm77', name: 'Elshoura', rank: 'R1', level: 23, power: 25.3 },
+      { id: 'm78', name: 'Lord 1ff', rank: 'R2', level: 22, power: 25.2 },
+      { id: 'm79', name: 'Alex018', rank: 'R2', level: 24, power: 25.0 },
+      { id: 'm80', name: 'Bolivar1783', rank: 'R3', level: 24, power: 22.8 },
+      { id: 'm81', name: '88AI988', rank: 'R1', level: 24, power: 22.8 },
+      { id: 'm82', name: 'PizzaBoss', rank: 'R1', level: 22, power: 22.2 },
+      { id: 'm83', name: 'Chabine97233', rank: 'R1', level: 23, power: 20.9 },
+      { id: 'm84', name: 'Pipo le clown', rank: 'R1', level: 24, power: 19.1 },
+      { id: 'm85', name: 'Blackface', rank: 'R1', level: 24, power: 19.0 },
+      { id: 'm86', name: 'Timiti', rank: 'R1', level: 22, power: 17.4 },
+      { id: 'm87', name: 'Atlante Brando', rank: 'R3', level: 22, power: 15.9 },
+      { id: 'm88', name: 'LoupSolitaire', rank: 'R1', level: 22, power: 15.7 },
+      { id: 'm89', name: 'Лорд [2aa0147]', rank: 'R1', level: 20, power: 14.1 },
+      { id: 'm90', name: 'Abu3le', rank: 'R1', level: 20, power: 12.0 },
+      { id: 'm91', name: 'Seigneur 20f7447', rank: 'R1', level: 21, power: 8.1 }
+    ];
+
+    // =========================================================================
+    // 2. EXACT 15x7 EXCEL COLOR LAYOUT & INITIAL ASSIGNMENTS
+    // =========================================================================
+    const EXCEL_15X7_COLOR_MATRIX = [
+      ['blue', 'blue', 'blue', 'blue', 'empty', 'empty', 'empty'],
+      ['blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'purple'],
+      ['blue', 'blue', 'blue', 'blue', 'blue', 'purple', 'purple'],
+      ['blue', 'blue', 'blue', 'blue', 'purple', 'purple', 'purple'],
+      ['blue', 'blue', 'blue', 'purple', 'purple', 'purple', 'purple'],
+      ['blue', 'blue', 'purple', 'purple', 'purple', 'purple', 'purple'],
+      ['blue', 'blue', 'purple', 'gold', 'gold', 'gold', 'gold'],
+      ['blue', 'blue', 'purple', 'gold', 'marshal', 'gold', 'gold'],
+      ['blue', 'blue', 'purple', 'gold', 'gold', 'gold', 'gold'],
+      ['blue', 'blue', 'purple', 'purple', 'purple', 'purple', 'purple'],
+      ['blue', 'blue', 'blue', 'purple', 'purple', 'purple', 'purple'],
+      ['blue', 'blue', 'blue', 'blue', 'purple', 'purple', 'purple'],
+      ['blue', 'blue', 'blue', 'blue', 'blue', 'purple', 'purple'],
+      ['blue', 'blue', 'blue', 'blue', 'blue', 'blue', 'purple'],
+      ['blue', 'blue', 'blue', 'blue', 'empty', 'empty', 'empty']
+    ];
+
+    const EXCEL_INITIAL_ASSIGNMENTS = {
+      'L03-C6': 'petit aiglon',
+      'L03-C7': 'Yoms',
+      'L04-C5': 'Lys64',
+      'L04-C6': 'Babylone66',
+      'L04-C7': 'Bilelinho',
+      'L05-C4': 'Ba Sing Sa',
+      'L05-C5': 'Fragouman',
+      'L05-C6': 'Jwerkinho',
+      'L05-C7': 'Ouka',
+      'L06-C3': 'Mister Fluor',
+      'L06-C4': 'GodefroidDeBouillon',
+      'L06-C5': 'luwoi',
+      'L06-C6': 'MooDuck',
+      'L06-C7': 'SePhiRoTh',
+      'L07-C4': 'baron1932',
+      'L07-C5': 'Joris67',
+      'L07-C6': 'Barbokidz',
+      'L07-C7': 'Achilles01',
+      'L08-C3': 'magy89',
+      'L08-C4': 'Hadès67',
+      'L08-C6': 'Kocho shinobu',
+      'L08-C7': 'OrlanduMike',
+      'L09-C3': 'VinceMas',
+      'L09-C4': 'illuvaterna',
+      'L09-C5': 'Concepthieu',
+      'L09-C6': 'Terrail',
+      'L09-C7': 'roni56',
+      'L10-C3': 'Makinaone',
+      'L10-C4': 'Vertaco',
+      'L10-C5': 'Casimir 78',
+      'L10-C6': 'Shelby511',
+      'L10-C7': 'JE64',
+      'L11-C4': 'DM76',
+      'L11-C5': 'StockedUpB',
+      'L11-C6': 'Bolivar1783',
+      'L11-C7': 'Bambam1980',
+      'L12-C6': 'Sir Bottega',
+      'L12-C7': 'CrazyDingo',
+      'L13-C6': 'Samuelnails',
+      'L13-C7': 'Majestic57'
+    };
+
+    const STORAGE_KEY = 'gbf_ruche_15x7_v6';
+    let state = { rows: 15, cols: 7, members: [], grid: [] };
+    let currentMode = 'assign';
+    let activeBrush = 'gold';
+    let isPaintingMouseDown = false;
+    let rankFilter = 'ALL';
+    let statusFilter = 'ALL';
+    let selectedModalCell = null;
+    let isPositionTableOpen = false;
+    let matrixZoom = 1;
+    let pinchStartDist = 0;
+    let pinchStartZoom = 1;
+
+    function formatCoord(r, c) {
+      return `L${String(r + 1).padStart(2, '0')}-C${c + 1}`;
+    }
+
+    function getMemberById(id) {
+      return state.members.find((m) => m.id === id) || null;
+    }
+
+    function getPlacedMemberMap() {
+      const map = new Map();
+      for (let r = 0; r < state.rows; r++) {
+        for (let c = 0; c < state.cols; c++) {
+          const mid = state.grid[r]?.[c]?.memberId;
+          if (mid) map.set(mid, formatCoord(r, c));
+        }
+      }
+      return map;
+    }
+
+    function getColorMeta(color) {
+      const map = {
+        marshal: { shortName: 'QG', legend: 'Maréchal : Quartier Général', cssClass: 'cell-marshal', badgeClass: 'badge-marshal' },
+        gold:    { shortName: 'UR', legend: 'UR : Les ombres dévoreuses', cssClass: 'cell-gold',    badgeClass: 'badge-gold' },
+        purple:  { shortName: 'SSR', legend: 'SSR : La légion obscure',   cssClass: 'cell-purple',  badgeClass: 'badge-purple' },
+        blue:    { shortName: 'SR', legend: 'SR : Les ombres naissantes',  cssClass: 'cell-blue',    badgeClass: 'badge-blue' },
+        empty:   { shortName: 'Hors zone', legend: 'Hors zone',           cssClass: 'cell-empty',   badgeClass: '' }
+      };
+      return map[color] || map.empty;
+    }
+
+    function applyExcelInitialAssignmentsToGrid(grid, members) {
+      const usedMemberIds = new Set();
+      for (let r = 0; r < grid.length; r++) {
+        for (let c = 0; c < grid[r].length; c++) {
+          grid[r][c].memberId = null;
+        }
+      }
+      for (let r = 0; r < grid.length; r++) {
+        for (let c = 0; c < grid[r].length; c++) {
+          const coord = formatCoord(r, c);
+          const targetName = EXCEL_INITIAL_ASSIGNMENTS[coord];
+          if (!targetName || grid[r][c].color === 'marshal' || grid[r][c].color === 'empty') continue;
+          const found = members.find((m) => m.name.toLowerCase() === targetName.toLowerCase() && !usedMemberIds.has(m.id));
+          if (found) {
+            grid[r][c].memberId = found.id;
+            usedMemberIds.add(found.id);
+          }
+        }
+      }
+    }
+
+    function buildFactoryState() {
+      const members = INITIAL_MEMBERS.map((m) => ({ ...m }));
+      const grid = [];
+      for (let r = 0; r < 15; r++) {
+        const rowArr = [];
+        for (let c = 0; c < 7; c++) {
+          rowArr.push({ color: EXCEL_15X7_COLOR_MATRIX[r]?.[c] || 'blue', memberId: null });
+        }
+        grid.push(rowArr);
+      }
+      applyExcelInitialAssignmentsToGrid(grid, members);
+      state = { rows: 15, cols: 7, members, grid };
+      saveState();
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('gbf_ruche_15x7_v5');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.grid) && parsed.grid.length > 0 && Array.isArray(parsed.members)) {
+            for (let r = 0; r < parsed.grid.length; r++) {
+              for (let c = 0; c < parsed.grid[r].length; c++) {
+                if (parsed.grid[r][c].color === 'green') parsed.grid[r][c].color = 'blue';
+              }
+            }
+            state = parsed;
+            return;
+          }
+        }
+      } catch (err) {}
+      buildFactoryState();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      const btnAssign = document.getElementById('btnModeAssign');
+      const btnPaint = document.getElementById('btnModePaint');
+      const hint = document.getElementById('modeHintText');
+      const paletteLabel = document.getElementById('paletteLabel');
+
+      btnAssign.classList.toggle('active', mode === 'assign');
+      btnPaint.classList.toggle('active', mode === 'paint');
+
+      if (mode === 'assign') {
+        paletteLabel.textContent = 'Légende :';
+        hint.innerHTML = `<span class="hint-dot"></span><span><strong>Mode Affectation :</strong> Pincez à deux doigts pour zoomer, glissez un joueur ou appuyez sur une case pour affecter un membre.</span>`;
+      } else {
+        paletteLabel.textContent = 'Pinceau actif :';
+        hint.innerHTML = `<span class="hint-dot" style="background:#E9AF42;"></span><span><strong>Mode Pinceau :</strong> Cliquez ou glissez sur les cases pour appliquer la couleur sélectionnée.</span>`;
+      }
+      updateBrushHighlight();
+    }
+
+    function selectBrush(brush) {
+      activeBrush = brush;
+      if (currentMode !== 'paint') setMode('paint');
+      else updateBrushHighlight();
+    }
+
+    function updateBrushHighlight() {
+      document.querySelectorAll('.brush-btn').forEach((btn) => {
+        btn.classList.toggle('selected', currentMode === 'paint' && btn.dataset.brush === activeBrush);
+      });
+    }
+
+    function paintCell(r, c) {
+      const cell = state.grid[r][c];
+      if (!cell || cell.color === activeBrush) return;
+      if (activeBrush === 'marshal') {
+        for (let rr = 0; rr < state.rows; rr++) {
+          for (let cc = 0; cc < state.cols; cc++) {
+            if (state.grid[rr][cc].color === 'marshal') state.grid[rr][cc].color = 'gold';
+          }
+        }
+        cell.memberId = null;
+      }
+      if (activeBrush === 'empty') cell.memberId = null;
+      cell.color = activeBrush;
+      saveState();
+      renderAll();
+    }
+
+    document.addEventListener('mouseup', () => { isPaintingMouseDown = false; });
+
+    function resizeMatrix() {
+      const newRows = Math.min(25, Math.max(5, parseInt(document.getElementById('inputRows').value, 10) || 15));
+      const newCols = Math.min(15, Math.max(3, parseInt(document.getElementById('inputCols').value, 10) || 7));
+      const newGrid = [];
+      for (let r = 0; r < newRows; r++) {
+        const rowArr = [];
+        for (let c = 0; c < newCols; c++) {
+          rowArr.push(state.grid[r]?.[c] ? { ...state.grid[r][c] } : { color: 'blue', memberId: null });
+        }
+        newGrid.push(rowArr);
+      }
+      state.rows = newRows;
+      state.cols = newCols;
+      state.grid = newGrid;
+      saveState();
+      renderAll();
+      showToast(`Grille redimensionnée en ${newRows} × ${newCols}.`);
+    }
+
+    function autoFillMatrix() {
+      const placedMap = getPlacedMemberMap();
+      const unplaced = state.members.filter((m) => !placedMap.has(m.id)).sort((a, b) => b.power - a.power);
+      if (unplaced.length === 0) {
+        showToast('Tous les membres sont déjà placés.');
+        return;
+      }
+      let qgR = Math.floor(state.rows / 2), qgC = Math.floor(state.cols / 2);
+      for (let r = 0; r < state.rows; r++) {
+        for (let c = 0; c < state.cols; c++) {
+          if (state.grid[r][c].color === 'marshal') { qgR = r; qgC = c; }
+        }
+      }
+      let filledCount = 0;
+      ['gold', 'purple', 'blue'].forEach((tier) => {
+        const emptyCells = [];
+        for (let r = 0; r < state.rows; r++) {
+          for (let c = 0; c < state.cols; c++) {
+            if (state.grid[r][c].color === tier && !state.grid[r][c].memberId) {
+              emptyCells.push({ r, c, dist: Math.hypot(r - qgR, c - qgC) });
+            }
+          }
+        }
+        emptyCells.sort((a, b) => a.dist - b.dist);
+        for (const spot of emptyCells) {
+          if (unplaced.length === 0) break;
+          let idx = 0;
+          if (tier === 'gold') {
+            const officerIdx = unplaced.findIndex((m) => m.rank === 'R5' || m.rank === 'R4');
+            if (officerIdx !== -1) idx = officerIdx;
+          }
+          const picked = unplaced.splice(idx, 1)[0];
+          state.grid[spot.r][spot.c].memberId = picked.id;
+          filledCount++;
+        }
+      });
+      saveState();
+      renderAll();
+      showToast(`${filledCount} joueur(s) affecté(s) automatiquement.`);
+    }
+
+    function renderAll() {
+      if (!state.grid || state.grid.length === 0) buildFactoryState();
+      document.getElementById('inputRows').value = state.rows;
+      document.getElementById('inputCols').value = state.cols;
+      renderStatsBar();
+      renderGrid();
+      renderRoster();
+      if (isPositionTableOpen) renderPositionTable();
+      document.getElementById('positionTableTitle').textContent = `Table des positions (${state.rows * state.cols} entrées)`;
+      applyMatrixZoom(matrixZoom);
+    }
+
+    function renderStatsBar() {
+      const counts = { gold: 0, purple: 0, blue: 0 };
+      let occupied = 0;
+      for (let r = 0; r < state.rows; r++) {
+        for (let c = 0; c < state.cols; c++) {
+          const cell = state.grid[r][c];
+          if (counts[cell.color] !== undefined) counts[cell.color]++;
+          if (cell.color !== 'marshal' && cell.color !== 'empty' && cell.memberId) occupied++;
+        }
+      }
+      const playable = counts.gold + counts.purple + counts.blue;
+      document.getElementById('statsBar').innerHTML = `
+        <span class="stat-pill">UR: <strong style="color:#FDE68A;">${counts.gold}</strong></span>
+        <span class="stat-pill">SSR: <strong style="color:#E9D5FF;">${counts.purple}</strong></span>
+        <span class="stat-pill">SR: <strong style="color:#BAE6FD;">${counts.blue}</strong></span>
+        <span class="stat-pill">Occupées: <strong>${occupied}/${playable}</strong></span>
+      `;
+    }
+
+    function renderGrid() {
+      const colHeaders = document.getElementById('colHeaders');
+      const matrixGrid = document.getElementById('matrixGrid');
+      const contentBox = document.getElementById('matrixZoomContent');
+
+      const minGridWidth = 96 + state.cols * 102;
+      contentBox.style.width = `${minGridWidth}px`;
+
+      const colTemplate = `42px repeat(${state.cols}, minmax(94px, 1fr))`;
+      colHeaders.style.gridTemplateColumns = colTemplate;
+
+      let colHtml = `<div class="header-cell" style="color:#526575;">L / C</div>`;
+      for (let c = 0; c < state.cols; c++) {
+        colHtml += `<div class="header-cell">C${c + 1}${c === 0 ? ' (CAP.)' : ''}</div>`;
+      }
+      colHeaders.innerHTML = colHtml;
+
+      let rowsHtml = '';
+      for (let r = 0; r < state.rows; r++) {
+        rowsHtml += `<div class="matrix-row" style="grid-template-columns: ${colTemplate};">`;
+        rowsHtml += `<div class="row-label-cell mono">L${String(r + 1).padStart(2, '0')}</div>`;
+
+        for (let c = 0; c < state.cols; c++) {
+          const cell = state.grid[r][c];
+          const meta = getColorMeta(cell.color);
+          const coord = formatCoord(r, c);
+          const member = cell.memberId ? getMemberById(cell.memberId) : null;
+
+          if (cell.color === 'empty') {
+            rowsHtml += `
+              <div onclick="handleCellClick(${r}, ${c})" onmousedown="handleCellMouseDown(event, ${r}, ${c})" onmouseenter="handleCellMouseEnter(${r}, ${c})"
+                class="grid-tile cell-empty">
+                <span class="mono" style="font-size:10px;font-weight:600;color:#7D8790;">${coord}</span>
+              </div>`;
+            continue;
+          }
+
+          const isDraggable = cell.color !== 'marshal' && Boolean(member);
+          let centerHtml = '';
+          if (cell.color === 'marshal') {
+            centerHtml = `<div class="tile-name" style="font-size:13px;">MARÉCHAL</div>`;
+          } else if (member) {
+            centerHtml = `
+              <div class="tile-name" title="${escapeHtml(member.name)}">${escapeHtml(member.name)}</div>
+              <button type="button" onclick="event.stopPropagation(); unassignCell(${r}, ${c})" class="tile-remove-btn" title="Retirer">×</button>
+            `;
+          }
+
+          rowsHtml += `
+            <div draggable="${isDraggable}"
+              onclick="handleCellClick(${r}, ${c})"
+              onmousedown="handleCellMouseDown(event, ${r}, ${c})"
+              onmouseenter="handleCellMouseEnter(${r}, ${c})"
+              ondragstart="handleCellDragStart(event, ${r}, ${c})"
+              ondragover="handleCellDragOver(event)"
+              ondragleave="handleCellDragLeave(event)"
+              ondrop="handleCellDrop(event, ${r}, ${c})"
+              class="grid-tile ${meta.cssClass}">
+              <div class="tile-top">
+                <span class="tile-coord mono">${coord}</span>
+                <span class="tile-badge ${meta.badgeClass}">${meta.shortName}</span>
+              </div>
+              ${centerHtml}
+              <div style="height:6px;"></div>
+            </div>`;
+        }
+        rowsHtml += `</div>`;
+      }
+      matrixGrid.innerHTML = rowsHtml;
+    }
+
+    function handleCellClick(r, c) {
+      if (currentMode === 'paint') { paintCell(r, c); return; }
+      openCellAssignModal(r, c);
+    }
+    function handleCellMouseDown(e, r, c) {
+      if (currentMode === 'paint' && e.button === 0) { isPaintingMouseDown = true; paintCell(r, c); }
+    }
+    function handleCellMouseEnter(r, c) {
+      if (currentMode === 'paint' && isPaintingMouseDown) paintCell(r, c);
+    }
+    function handleCellDragStart(e, r, c) {
+      if (currentMode !== 'assign') { e.preventDefault(); return; }
+      const cell = state.grid[r][c];
+      if (!cell || !cell.memberId || cell.color === 'marshal') { e.preventDefault(); return; }
+      e.dataTransfer.setData('text/plain', JSON.stringify({ type: 'cell', fromR: r, fromC: c, memberId: cell.memberId }));
+    }
+    function handleRosterDragStart(e, memberId) {
+      e.dataTransfer.setData('text/plain', JSON.stringify({ type: 'roster', memberId }));
+    }
+    function handleCellDragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
+    function handleCellDragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+    function handleCellDrop(e, targetR, targetC) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      const targetCell = state.grid[targetR][targetC];
+      if (!targetCell || targetCell.color === 'marshal' || targetCell.color === 'empty') return;
+      try {
+        const payload = JSON.parse(e.dataTransfer.getData('text/plain'));
+        if (!payload || !payload.memberId) return;
+        if (payload.type === 'cell') {
+          const { fromR, fromC } = payload;
+          if (fromR === targetR && fromC === targetC) return;
+          const tempId = targetCell.memberId;
+          targetCell.memberId = state.grid[fromR][fromC].memberId;
+          state.grid[fromR][fromC].memberId = tempId;
+        } else if (payload.type === 'roster') {
+          assignMemberToCell(payload.memberId, targetR, targetC, false);
+        }
+        saveState();
+        renderAll();
+      } catch (err) {}
+    }
+
+    function assignMemberToCell(memberId, r, c, shouldRender = true) {
+      const targetCell = state.grid[r]?.[c];
+      if (!targetCell || targetCell.color === 'marshal' || targetCell.color === 'empty') return;
+      for (let rr = 0; rr < state.rows; rr++) {
+        for (let cc = 0; cc < state.cols; cc++) {
+          if (state.grid[rr][cc].memberId === memberId) state.grid[rr][cc].memberId = null;
+        }
+      }
+      targetCell.memberId = memberId;
+      if (shouldRender) { saveState(); renderAll(); }
+    }
+
+    function unassignCell(r, c) {
+      if (state.grid[r]?.[c]) {
+        state.grid[r][c].memberId = null;
+        saveState();
+        renderAll();
+      }
+    }
+
+    // MODAL CELL ASSIGN
+    function openCellAssignModal(r, c) {
+      selectedModalCell = { r, c };
+      const cell = state.grid[r][c];
+      const meta = getColorMeta(cell.color);
+      document.getElementById('modalCellTitle').textContent = `Case ${formatCoord(r, c)}`;
+      document.getElementById('modalCellSubtitle').textContent = `Zone : ${meta.legend}`;
+      document.getElementById('modalCellColorSelect').value = cell.color;
+      document.getElementById('modalPlayerSearch').value = '';
+      document.getElementById('btnUnassignCell').classList.toggle('hidden', !cell.memberId);
+      renderModalPlayerList();
+      document.getElementById('cellAssignModal').classList.remove('hidden');
+    }
+    function closeCellAssignModal() {
+      document.getElementById('cellAssignModal').classList.add('hidden');
+      selectedModalCell = null;
+    }
+    function changeModalCellColor() {
+      if (!selectedModalCell) return;
+      const { r, c } = selectedModalCell;
+      const prevBrush = activeBrush;
+      activeBrush = document.getElementById('modalCellColorSelect').value;
+      paintCell(r, c);
+      activeBrush = prevBrush;
+      openCellAssignModal(r, c);
+    }
+    function unassignCurrentModalCell() {
+      if (!selectedModalCell) return;
+      unassignCell(selectedModalCell.r, selectedModalCell.c);
+      closeCellAssignModal();
+    }
+    function renderModalPlayerList() {
+      if (!selectedModalCell) return;
+      const { r, c } = selectedModalCell;
+      const cell = state.grid[r][c];
+      const listEl = document.getElementById('modalPlayerList');
+      if (cell.color === 'marshal' || cell.color === 'empty') {
+        listEl.innerHTML = `<p style="text-align:center;color:#526575;padding:12px;">Sélectionnez une zone UR, SSR ou SR ci-dessus pour affecter un joueur.</p>`;
+        return;
+      }
+      const query = document.getElementById('modalPlayerSearch').value.trim().toLowerCase();
+      const placedMap = getPlacedMemberMap();
+      const filtered = [...state.members].sort((a, b) => b.power - a.power)
+        .filter((m) => !query || m.name.toLowerCase().includes(query) || m.rank.toLowerCase().includes(query));
+
+      listEl.innerHTML = filtered.map((m) => {
+        const currentPos = placedMap.get(m.id);
+        return `
+          <button type="button" onclick="selectPlayerInModal('${m.id}')" style="width:100%;padding:8px 10px;border-radius:9px;background:#fff;border:1px solid var(--tl-stone-border);display:flex;align-items:center;justify-content:space-between;text-align:left;font-size:12px;">
+            <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+              <span class="rank-pill r-${m.rank}">${m.rank}</span>
+              <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(m.name)}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              ${currentPos ? `<span class="mono" style="padding:2px 5px;border-radius:4px;background:#E2E8F0;font-size:10px;">${currentPos}</span>` : `<span style="font-size:10px;color:#15803D;font-weight:700;">Libre</span>`}
+              <span class="mono" style="font-weight:700;color:#20589E;">${m.power.toFixed(1)}M</span>
+            </div>
+          </button>`;
+      }).join('');
+    }
+    function selectPlayerInModal(memberId) {
+      if (!selectedModalCell) return;
+      assignMemberToCell(memberId, selectedModalCell.r, selectedModalCell.c, true);
+      closeCellAssignModal();
+    }
+
+    // ROSTER SIDEBAR
+    function setRankFilter(rank) {
+      rankFilter = rank;
+      document.querySelectorAll('.rank-tab').forEach((btn) => btn.classList.toggle('active', btn.dataset.rank === rank));
+      renderRoster();
+    }
+    function setStatusFilter(status) {
+      statusFilter = status;
+      document.querySelectorAll('.status-tab').forEach((btn) => btn.classList.toggle('active', btn.dataset.status === status));
+      renderRoster();
+    }
+    function renderRoster() {
+      const search = document.getElementById('rosterSearch').value.trim().toLowerCase();
+      const placedMap = getPlacedMemberMap();
+      document.getElementById('rosterCountBadge').textContent = state.members.length;
+      document.getElementById('unassignedCountText').textContent = `${placedMap.size} placé(s) • ${Math.max(0, state.members.length - placedMap.size)} non placé(s)`;
+
+      const filtered = [...state.members].sort((a, b) => b.power - a.power).filter((m) => {
+        if (search && !m.name.toLowerCase().includes(search)) return false;
+        if (rankFilter !== 'ALL' && m.rank !== rankFilter) return false;
+        const isPlaced = placedMap.has(m.id);
+        if (statusFilter === 'PLACED' && !isPlaced) return false;
+        if (statusFilter === 'UNPLACED' && isPlaced) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById('rosterList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p style="text-align:center;color:#526575;padding:14px;font-size:12px;">Aucun membre correspondant.</p>`;
+        return;
+      }
+      listEl.innerHTML = filtered.map((m) => {
+        const coord = placedMap.get(m.id);
+        return `
+          <div draggable="true" ondragstart="handleRosterDragStart(event, '${m.id}')" class="roster-item">
+            <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+              <span class="rank-pill r-${m.rank}">${m.rank}</span>
+              <div style="min-width:0;">
+                <div style="font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(m.name)}</div>
+                <div class="mono" style="font-size:10px;color:#526575;">Niv.${m.level} • ${m.power.toFixed(1)}M</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
+              ${coord ? `<span class="mono" style="padding:2px 6px;border-radius:5px;background:var(--tl-slate);color:#fff;font-size:10px;font-weight:700;">${coord}</span>`
+                      : `<span style="padding:2px 6px;border-radius:5px;background:#DCFCE7;color:#166534;font-size:10px;font-weight:700;">Libre</span>`}
+              <button type="button" onclick="openMemberModal('${m.id}')" title="Modifier" style="padding:3px;color:#526575;">✎</button>
+              <button type="button" onclick="deleteMember('${m.id}')" title="Supprimer" style="padding:3px;color:#B82828;">🗑</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function openMemberModal(memberId = null) {
+      document.getElementById('editMemberId').value = memberId || '';
+      if (memberId) {
+        const m = getMemberById(memberId);
+        if (!m) return;
+        document.getElementById('memberModalTitle').textContent = 'Modifier un membre';
+        document.getElementById('memberNameInput').value = m.name;
+        document.getElementById('memberRankInput').value = m.rank;
+        document.getElementById('memberPowerInput').value = m.power;
+        document.getElementById('memberLevelInput').value = m.level;
+      } else {
+        document.getElementById('memberModalTitle').textContent = 'Ajouter un membre';
+        document.getElementById('memberNameInput').value = '';
+        document.getElementById('memberRankInput').value = 'R3';
+        document.getElementById('memberPowerInput').value = '';
+        document.getElementById('memberLevelInput').value = 22;
+      }
+      document.getElementById('memberModal').classList.remove('hidden');
+    }
+    function closeMemberModal() { document.getElementById('memberModal').classList.add('hidden'); }
+    function saveMemberForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('editMemberId').value;
+      const name = document.getElementById('memberNameInput').value.trim();
+      const rank = document.getElementById('memberRankInput').value;
+      const power = parseFloat(document.getElementById('memberPowerInput').value) || 0;
+      const level = parseInt(document.getElementById('memberLevelInput').value, 10) || 20;
+      if (!name) return;
+      if (id) {
+        const m = getMemberById(id);
+        if (m) { m.name = name; m.rank = rank; m.power = power; m.level = level; }
+      } else {
+        state.members.push({ id: 'm_' + Date.now(), name, rank, power, level });
+      }
+      saveState();
+      closeMemberModal();
+      renderAll();
+      showToast(`${name} enregistré.`);
+    }
+    function deleteMember(memberId) {
+      const m = getMemberById(memberId);
+      if (!m) return;
+      openConfirmDialog(`Supprimer ${m.name} ?`, 'Ce joueur sera retiré de la liste et de sa case éventuelle.', () => {
+        state.members = state.members.filter((item) => item.id !== memberId);
+        for (let r = 0; r < state.rows; r++) {
+          for (let c = 0; c < state.cols; c++) {
+            if (state.grid[r][c].memberId === memberId) state.grid[r][c].memberId = null;
+          }
+        }
+        saveState();
+        renderAll();
+      });
+    }
+
+    function openBulkImportModal() { document.getElementById('bulkImportTextarea').value = ''; document.getElementById('bulkImportModal').classList.remove('hidden'); }
+    function closeBulkImportModal() { document.getElementById('bulkImportModal').classList.add('hidden'); }
+    function processBulkImport() {
+      const lines = document.getElementById('bulkImportTextarea').value.trim().split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      lines.forEach((line) => {
+        const parts = line.split(/[;\t,]+/).map((p) => p.trim());
+        if (parts.length < 2) return;
+        let rank = 'R3', name = '', level = 22, power = 0;
+        if (/^R[1-5]$/i.test(parts[0])) {
+          rank = parts[0].toUpperCase(); name = parts[1];
+          level = parseInt(String(parts[2] || '22').replace(/\D/g, ''), 10) || 22;
+          power = parseFloat(String(parts[3] || '0').replace(',', '.').replace(/[^\d.]/g, '')) || 0;
+        } else {
+          name = parts[0];
+          power = parseFloat(String(parts[1] || '0').replace(',', '.').replace(/[^\d.]/g, '')) || 0;
+          if (parts[2] && /^R[1-5]$/i.test(parts[2])) rank = parts[2].toUpperCase();
+          if (parts[3]) level = parseInt(String(parts[3]).replace(/\D/g, ''), 10) || 22;
+        }
+        if (!name) return;
+        const existing = state.members.find((m) => m.name.toLowerCase() === name.toLowerCase());
+        if (existing) { existing.rank = rank; existing.power = power; existing.level = level; }
+        else state.members.push({ id: 'm_' + Date.now() + Math.random().toString(36).slice(2, 5), name, rank, power, level });
+      });
+      saveState();
+      closeBulkImportModal();
+      renderAll();
+      showToast('Roster mis à jour.');
+    }
+
+    // LINEAR TABLE & POPOVERS
+    function togglePositionTable() {
+      isPositionTableOpen = !isPositionTableOpen;
+      document.getElementById('positionTableBody').classList.toggle('hidden', !isPositionTableOpen);
+      document.getElementById('positionTableChevron').textContent = isPositionTableOpen ? 'Masquer ▲' : 'Afficher ▼';
+      if (isPositionTableOpen) renderPositionTable();
+    }
+    function renderPositionTable() {
+      const search = document.getElementById('posTableSearch').value.trim().toLowerCase();
+      const colorFilter = document.getElementById('posTableColorFilter').value;
+      const occupiedOnly = document.getElementById('posTableOccupiedOnly').checked;
+      let rowsHtml = '';
+      for (let r = 0; r < state.rows; r++) {
+        for (let c = 0; c < state.cols; c++) {
+          const cell = state.grid[r][c];
+          if (colorFilter !== 'ALL' && cell.color !== colorFilter) continue;
+          const meta = getColorMeta(cell.color);
+          const coord = formatCoord(r, c);
+          const m = cell.memberId ? getMemberById(cell.memberId) : null;
+          const displayName = cell.color === 'marshal' ? 'Maréchal' : (m ? m.name : '');
+          if (occupiedOnly && !displayName) continue;
+          if (search && !`${coord} ${meta.shortName} ${meta.legend} ${displayName}`.toLowerCase().includes(search)) continue;
+          rowsHtml += `<tr>
+            <td>${r + 1}</td><td>${c + 1}</td><td style="font-weight:700;">${coord}</td><td style="font-weight:700;">${meta.shortName}</td>
+            <td>${meta.legend}</td><td style="font-weight:700;">${escapeHtml(displayName) || '—'}</td>
+            <td>${m ? m.rank : '—'}</td><td style="text-align:right;">${m ? m.power.toFixed(1) + 'M' : '—'}</td>
+          </tr>`;
+        }
+      }
+      document.getElementById('positionTableRows').innerHTML = rowsHtml;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast-msg';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 250); }, 2800);
+    }
+
+    function toggleInfoPopover(e) { if (e) e.stopPropagation(); document.getElementById('infoPopover').classList.toggle('hidden'); }
+    function closeInfoPopover() { document.getElementById('infoPopover').classList.add('hidden'); }
+    document.addEventListener('click', (e) => {
+      const w = document.getElementById('infoPopoverWrapper');
+      if (w && !w.contains(e.target)) closeInfoPopover();
+    });
+    function toggleDataMenu() { document.getElementById('dataDropdown').classList.toggle('hidden'); }
+
+    function restoreExcelAssignmentsOnly() {
+      openConfirmDialog('Restaurer les affectations initiales ?', 'Replace les joueurs pré-affectés autour du Maréchal en L08-C5.', () => {
+        applyExcelInitialAssignmentsToGrid(state.grid, state.members);
+        saveState();
+        renderAll();
+        showToast('Affectations initiales restaurées.');
+      });
+    }
+    function clearAssignmentsOnly() {
+      openConfirmDialog('Vider toutes les affectations ?', 'Les couleurs des zones et le Maréchal sont conservés.', () => {
+        for (let r = 0; r < state.rows; r++) for (let c = 0; c < state.cols; c++) state.grid[r][c].memberId = null;
+        saveState();
+        renderAll();
+      });
+    }
+    function confirmFactoryReset() {
+      openConfirmDialog('Réinitialiser la configuration initiale ?', 'Restaure la matrice 15×7, le Maréchal en L08-C5 et les 91 membres.', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        buildFactoryState();
+        renderAll();
+      });
+    }
+    function openConfirmDialog(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      document.getElementById('confirmActionBtn').onclick = () => { closeConfirmDialog(); onConfirm(); };
+      document.getElementById('confirmDialog').classList.remove('hidden');
+    }
+    function closeConfirmDialog() { document.getElementById('confirmDialog').classList.add('hidden'); }
+
+    function exportJSON() {
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(state, null, 2));
+      const a = document.createElement('a');
+      a.href = dataStr;
+      a.download = `TopLords_Ruche_GBF47_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    function triggerImportJSON() { document.getElementById('jsonFileInput').click(); }
+    function handleImportJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && Array.isArray(parsed.grid) && Array.isArray(parsed.members)) {
+            state = parsed; saveState(); renderAll(); showToast('Sauvegarde JSON chargée.');
+          }
+        } catch {}
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+    function exportCSV() {
+      let csv = '\uFEFFLigne;Colonne;Position;Niveau_Alliance;Legende;Nom;Rang;Puissance_M;Niveau\n';
+      for (let r = 0; r < state.rows; r++) {
+        for (let c = 0; c < state.cols; c++) {
+          const cell = state.grid[r][c];
+          const meta = getColorMeta(cell.color);
+          const m = cell.memberId ? getMemberById(cell.memberId) : null;
+          const nom = cell.color === 'marshal' ? 'Maréchal' : (m ? m.name : '');
+          csv += `${r + 1};${c + 1};${formatCoord(r, c)};${meta.shortName};${meta.legend};${nom};${m ? m.rank : ''};${m ? String(m.power).replace('.', ',') : ''};${m ? m.level : ''}\n`;
+        }
+      }
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `TopLords_Positions_GBF47_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // PORTRAIT MOBILE PNG GENERATOR (DIRECT PC DOWNLOAD + MOBILE PREVIEW MODAL)
+    // =========================================================================
+    let lastGeneratedPngBlob = null;
+
+    function dataURLToBlob(dataUrl) {
+      const arr = dataUrl.split(',');
+      const mime = arr[0].match(/:(.*?);/)[1];
+      const bstr = atob(arr[1]);
+      let n = bstr.length;
+      const u8arr = new Uint8Array(n);
+      while (n--) u8arr[n] = bstr.charCodeAt(n);
+      return new Blob([u8arr], { type: mime });
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function exportPNG() {
+      try {
+        if (!state.grid || state.grid.length === 0) buildFactoryState();
+
+        const scale = 2;
+        const pad = 28;
+        const headerH = 92;
+        const legendBoxH = 122;
+        const colHeaderH = 34;
+        const capitalBarW = 46;
+        const rowLabelW = 46;
+        const gap = 8;
+        const cellW = 136;
+        const cellH = 104;
+
+        const gridW = state.cols * cellW + (state.cols - 1) * gap;
+        const gridH = state.rows * cellH + (state.rows - 1) * gap;
+        const creditFooterH = 34;
+
+        const totalW = pad * 2 + capitalBarW + 10 + rowLabelW + 8 + gridW;
+        const totalH = pad * 2 + headerH + 10 + legendBoxH + 18 + colHeaderH + 8 + gridH + 14 + creditFooterH;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = totalW * scale;
+        canvas.height = totalH * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = '#F6F3EE';
+        ctx.fillRect(0, 0, totalW, totalH);
+
+        roundRect(ctx, pad, pad, totalW - pad * 2, headerH, 16);
+        ctx.fillStyle = '#2C4B60';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#1E3545';
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 28px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText('QUARTIER GÉNÉRAL [GBF] #47', totalW / 2, pad + 38);
+
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = '700 17px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText(`Zone : Est de la capitale  •  ${new Date().toLocaleDateString('fr-FR')}`, totalW / 2, pad + 68);
+
+        // LEGEND ABOVE MATRIX
+        const legendY = pad + headerH + 10;
+        roundRect(ctx, pad, legendY, totalW - pad * 2, legendBoxH, 14);
+        ctx.fillStyle = '#EAE5DC';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#C7D3DC';
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#1E2D3B';
+        ctx.font = '800 13px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText('LÉGENDE DES ZONES :', pad + 18, legendY + 23);
+
+        const legendItems = [
+          { label: 'UR : Les ombres dévoreuses',   top: '#E9AF42', bot: '#C98924', border: '#9E6814' },
+          { label: 'SSR : La légion obscure',      top: '#9A56E3', bot: '#7936C2', border: '#5A2299' },
+          { label: 'SR : Les ombres naissantes',   top: '#4D96E6', bot: '#3276C7', border: '#20589E' },
+          { label: 'Maréchal : Quartier Général',  top: '#E04848', bot: '#B82828', border: '#8C1A1A' }
+        ];
+
+        const innerW = totalW - pad * 2 - 36;
+        const pillW = (innerW - 14) / 2;
+        const pillH = 34;
+
+        legendItems.forEach((item, idx) => {
+          const colIdx = idx % 2;
+          const rowIdx = Math.floor(idx / 2);
+          const px = pad + 18 + colIdx * (pillW + 14);
+          const py = legendY + 32 + rowIdx * (pillH + 8);
+
+          const pGrad = ctx.createLinearGradient(px, py, px + pillW, py + pillH);
+          pGrad.addColorStop(0, item.top);
+          pGrad.addColorStop(1, item.bot);
+
+          roundRect(ctx, px, py, pillW, pillH, 9);
+          ctx.fillStyle = pGrad;
+          ctx.fill();
+          ctx.lineWidth = 1.75;
+          ctx.strokeStyle = item.border;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(px + 17, py + pillH / 2, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '800 14px -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(item.label, px + 32, py + 22);
+        });
+
+        const startY = legendY + legendBoxH + 18;
+        const gridStartX = pad + capitalBarW + 10 + rowLabelW + 8;
+        const capY = startY + colHeaderH + 8;
+
+        roundRect(ctx, pad, capY, capitalBarW, gridH, 12);
+        ctx.fillStyle = '#2C4B60';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#1E3545';
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(pad + capitalBarW / 2 + 6, capY + gridH / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 18px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('ZONE DE LA CAPITALE', 0, 0);
+        ctx.restore();
+
+        for (let c = 0; c < state.cols; c++) {
+          const cx = gridStartX + c * (cellW + gap);
+          roundRect(ctx, cx, startY, cellW, colHeaderH, 8);
+          ctx.fillStyle = '#EAE5DC';
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = '#C7D3DC';
+          ctx.stroke();
+
+          ctx.fillStyle = '#1E2D3B';
+          ctx.font = '700 13px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`C${c + 1}${c === 0 ? ' (CAP.)' : ''}`, cx + cellW / 2, startY + 22);
+        }
+
+        for (let r = 0; r < state.rows; r++) {
+          const ry = capY + r * (cellH + gap);
+          const rxLabel = pad + capitalBarW + 10;
+          roundRect(ctx, rxLabel, ry, rowLabelW, cellH, 8);
+          ctx.fillStyle = '#EAE5DC';
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = '#C7D3DC';
+          ctx.stroke();
+
+          ctx.fillStyle = '#1E2D3B';
+          ctx.font = '700 13px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`L${String(r + 1).padStart(2, '0')}`, rxLabel + rowLabelW / 2, ry + cellH / 2 + 5);
+
+          for (let c = 0; c < state.cols; c++) {
+            const cx = gridStartX + c * (cellW + gap);
+            const cell = state.grid[r][c];
+
+            if (cell.color === 'empty') {
+              roundRect(ctx, cx, ry, cellW, cellH, 10);
+              ctx.fillStyle = '#E5DFD5';
+              ctx.fill();
+              ctx.setLineDash([5, 5]);
+              ctx.lineWidth = 1.5;
+              ctx.strokeStyle = '#C2B9AC';
+              ctx.stroke();
+              ctx.setLineDash([]);
+              ctx.textAlign = 'left';
+              ctx.fillStyle = '#7D8790';
+              ctx.font = '600 11px monospace';
+              ctx.fillText(formatCoord(r, c), cx + 9, ry + 18);
+              continue;
+            }
+
+            const palette = {
+              marshal: { top: '#E04848', bot: '#B82828', border: '#8C1A1A', badge: 'QG',  badgeTxt: '#8C1A1A' },
+              gold:    { top: '#E9AF42', bot: '#C98924', border: '#9E6814', badge: 'UR',  badgeTxt: '#784D0B' },
+              purple:  { top: '#9A56E3', bot: '#7936C2', border: '#5A2299', badge: 'SSR', badgeTxt: '#5A2299' },
+              blue:    { top: '#4D96E6', bot: '#3276C7', border: '#20589E', badge: 'SR',  badgeTxt: '#164075' }
+            }[cell.color] || { top: '#4D96E6', bot: '#3276C7', border: '#20589E', badge: 'SR', badgeTxt: '#164075' };
+
+            const grad = ctx.createLinearGradient(cx, ry, cx + cellW * 0.4, ry + cellH);
+            grad.addColorStop(0, palette.top);
+            grad.addColorStop(1, palette.bot);
+
+            roundRect(ctx, cx, ry, cellW, cellH, 11);
+            ctx.fillStyle = grad;
+            ctx.fill();
+            ctx.lineWidth = cell.color === 'marshal' ? 2.5 : 2;
+            ctx.strokeStyle = palette.border;
+            ctx.stroke();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '700 11px monospace';
+            ctx.fillText(formatCoord(r, c), cx + 9, ry + 19);
+
+            ctx.font = '800 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
+            const badgeW = Math.max(30, ctx.measureText(palette.badge).width + 12);
+            roundRect(ctx, cx + cellW - badgeW - 7, ry + 6, badgeW, 18, 5);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+            ctx.fill();
+
+            ctx.fillStyle = palette.badgeTxt;
+            ctx.textAlign = 'center';
+            ctx.fillText(palette.badge, cx + cellW - badgeW / 2 - 7, ry + 18.5);
+
+            if (cell.color === 'marshal') {
+              ctx.textAlign = 'center';
+              ctx.fillStyle = '#FFFFFF';
+              ctx.font = '800 16px -apple-system, BlinkMacSystemFont, sans-serif';
+              ctx.fillText('MARÉCHAL', cx + cellW / 2, ry + cellH / 2 + 12);
+            } else {
+              const member = cell.memberId ? getMemberById(cell.memberId) : null;
+              if (member) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(cx + 6, ry + 26, cellW - 12, cellH - 32);
+                ctx.clip();
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#FFFFFF';
+                const len = member.name.length;
+                const fontSize = len > 16 ? 12.5 : (len > 13 ? 14 : (len > 10 ? 15.5 : 17));
+                ctx.font = `800 ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
+                ctx.fillText(member.name, cx + cellW / 2, ry + cellH / 2 + 13);
+                ctx.restore();
+              }
+            }
+          }
+        }
+
+        const footerY = capY + gridH + 14;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#526575';
+        ctx.font = '600 13px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText(`Par VinceMas  •  Alliance [GBF] #47  •  ${new Date().toLocaleDateString('fr-FR')}`, totalW / 2, footerY + 20);
+
+        const dataUrl = canvas.toDataURL('image/png');
+        lastGeneratedPngBlob = dataURLToBlob(dataUrl);
+
+        // 1. Trigger direct download immediately (works on PC and standard browsers)
+        const dlLink = document.getElementById('btnDirectDownloadPng');
+        dlLink.href = dataUrl;
+        try {
+          const tempA = document.createElement('a');
+          tempA.href = dataUrl;
+          tempA.download = `TopLords_Ruche_GBF47_Portrait_${new Date().toISOString().slice(0, 10)}.png`;
+          document.body.appendChild(tempA);
+          tempA.click();
+          tempA.remove();
+        } catch (dlErr) {}
+
+        // 2. Also open Preview & Mobile Share modal (works in sandboxed iframes & iOS/Android)
+        document.getElementById('pngPreviewImg').src = dataUrl;
+        document.getElementById('pngPreviewModal').classList.remove('hidden');
+        showToast('Image PNG générée !');
+      } catch (err) {
+        showToast('Erreur export PNG : ' + err.message);
+      }
+    }
+
+    function closePngModal() {
+      document.getElementById('pngPreviewModal').classList.add('hidden');
+    }
+
+    async function shareGeneratedPng() {
+      if (!lastGeneratedPngBlob) return;
+      const file = new File([lastGeneratedPngBlob], 'TopLords_Ruche_GBF47_Portrait.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: 'Quartier Général [GBF] #47',
+            text: 'Disposition tactique de la ruche [GBF] #47'
+          });
+          return;
+        } catch (err) {}
+      }
+      showToast("Maintenez l'appui sur l'image ci-dessus → Enregistrer dans Photos.");
+    }
+
+    // =========================================================================
+    // PINCH-TO-ZOOM & FIT-TO-SCREEN
+    // =========================================================================
+    function applyMatrixZoom(newZoom) {
+      matrixZoom = Math.min(1.6, Math.max(0.35, Number(newZoom.toFixed(2))));
+      const content = document.getElementById('matrixZoomContent');
+      const sizer = document.getElementById('matrixZoomSizer');
+      const label = document.getElementById('btnZoomLevel');
+      if (!content || !sizer) return;
+
+      content.style.transform = `scale(${matrixZoom})`;
+      const baseW = Math.max(content.offsetWidth, 96 + state.cols * 102);
+      const baseH = Math.max(content.scrollHeight, 54 + state.rows * 82);
+      sizer.style.width = `${Math.ceil(baseW * matrixZoom)}px`;
+      sizer.style.height = `${Math.ceil(baseH * matrixZoom)}px`;
+
+      if (label) label.textContent = `${Math.round(matrixZoom * 100)}%`;
+    }
+
+    function adjustMatrixZoom(delta) {
+      applyMatrixZoom(matrixZoom + delta);
+    }
+
+    function fitMatrixToScreen() {
+      const viewport = document.getElementById('matrixViewport');
+      const content = document.getElementById('matrixZoomContent');
+      if (!viewport || !content) return;
+      const availW = Math.max(280, viewport.clientWidth - 4);
+      const baseW = Math.max(content.offsetWidth, 96 + state.cols * 102);
+      const ideal = Math.min(1, Math.max(0.35, availW / baseW));
+      applyMatrixZoom(ideal);
+    }
+
+    function initPinchZoom() {
+      const viewport = document.getElementById('matrixViewport');
+      if (!viewport) return;
+
+      viewport.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+          pinchStartDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          pinchStartZoom = matrixZoom;
+        }
+      }, { passive: true });
+
+      viewport.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2 && pinchStartDist > 0) {
+          e.preventDefault();
+          const currentDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          applyMatrixZoom(pinchStartZoom * (currentDist / pinchStartDist));
+        }
+      }, { passive: false });
+
+      viewport.addEventListener('touchend', () => { pinchStartDist = 0; });
+    }
+
+    // =========================================================================
+    // BOOTSTRAP (RUNS IMMEDIATELY EVEN IF DOMContentLoaded ALREADY FIRED)
+    // =========================================================================
+    function initApp() {
+      loadState();
+      renderAll();
+      initPinchZoom();
+      if (window.innerWidth < 860) {
+        setTimeout(fitMatrixToScreen, 60);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
